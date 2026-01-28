@@ -1,0 +1,37 @@
+root = "."
+tmp_dir = "tmp"
+
+[build]
+  # 1. The command to BUILD your app
+  # We output the binary to ./tmp/main.exe (for Windows) or ./tmp/main (Mac/Linux)
+  cmd = "go build -o ./tmp/main.exe ./cmd/api/main.go"
+  
+  # 2. The binary to RUN after building
+  bin = "./tmp/main.exe"
+
+  # 3. Watch for changes in these file extensions
+  include_ext = ["go", "tpl", "tmpl", "html"]
+  
+  # 4. Ignore these folders (optional)
+  exclude_dir = ["assets", "tmp", "vendor", "testdata", "prisma"]
+  
+  # 5. Delay to prevent rapid rebuilding (in milliseconds)
+  delay = 1000
+
+  # 6. Stop the old binary when rebuilding
+  stop_on_error = true
+
+[log]
+  # Show timestamp in logs
+  time = true
+
+[color]
+  # Customize colors if you want
+  main = "magenta"
+  watcher = "cyan"
+  build = "yellow"
+  runner = "green"
+
+[misc]
+  # Delete tmp directory on exit
+  clean_on_exit = true

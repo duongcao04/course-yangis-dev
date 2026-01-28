@@ -1,0 +1,42 @@
+// 1. Database Connection
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+// 2. Go Client Generator
+generator client {
+    // This tells Prisma to use the Go generator
+    provider = "go run github.com/steebchen/prisma-client-go"
+
+    // (Optional) Where to save the generated Go files.
+    // If you omit this, it defaults to the "./db" folder.
+    output = "./db"
+
+    // (Optional) The Go package name for the generated files.
+    // Defaults to "db".
+    package = "db"
+}
+
+model Teacher {
+    id      Int      @id @default(autoincrement())
+    name    String
+    email   String   @unique
+    courses Course[] // Relation: One Teacher has many Courses
+}
+
+model Course {
+    id        Int       @id @default(autoincrement())
+    title     String
+    teacherId Int
+    teacher   Teacher   @relation(fields: [teacherId], references: [id])
+    students  Student[] // Relation: Many-to-Many (Implicit)
+}
+
+model Student {
+    id      Int      @id @default(autoincrement())
+    name    String
+    email   String   @unique
+    age     Int
+    courses Course[] // Relation: Many-to-Many (Implicit)
+}
